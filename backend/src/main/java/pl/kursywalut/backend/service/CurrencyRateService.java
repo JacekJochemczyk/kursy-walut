@@ -84,4 +84,24 @@ public class CurrencyRateService {
 
         return newRates.size();
     }
+    public List<String> getCurrencies() {
+        return repository.findDistinctCurrencyCodes();
+    }
+
+    public List<CurrencyRate> getRatesByDate(LocalDate date) {
+        return repository.findByRateDateOrderByCurrencyCodeAsc(date);
+    }
+
+    public List<CurrencyRate> getRatesByRange(LocalDate from, LocalDate to) {
+
+        if (from.isAfter(to)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Nieprawidlowy zakres dat."
+            );
+        }
+
+        return repository
+                .findByRateDateBetweenOrderByRateDateAscCurrencyCodeAsc(from, to);
+    }
 }
