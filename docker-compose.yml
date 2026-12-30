@@ -27,5 +27,12 @@ services:
       db:
         condition: service_healthy
 
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:4201:80"
+    depends_on:
+      - backend
+
 volumes:
   postgres_data:
