@@ -1,6 +1,38 @@
 <main>
   <h1>Kursy walut NBP</h1>
 
+  <div class="periods">
+
+    <button
+      (click)="selectPeriod('year')"
+      [class.active]="period === 'year'"
+      [disabled]="loading()">
+      Rok
+    </button>
+
+    <button
+      (click)="selectPeriod('quarter')"
+      [class.active]="period === 'quarter'"
+      [disabled]="loading()">
+      Kwartał
+    </button>
+
+    <button
+      (click)="selectPeriod('month')"
+      [class.active]="period === 'month'"
+      [disabled]="loading()">
+      Miesiąc
+    </button>
+
+    <button
+      (click)="selectPeriod('day')"
+      [class.active]="period === 'day'"
+      [disabled]="loading()">
+      Dzień
+    </button>
+
+  </div>
+
   <div class="filters">
     <label for="date">Wybierz datę:</label>
 
@@ -8,6 +40,7 @@
       id="date"
       type="date"
       [(ngModel)]="date"
+      (ngModelChange)="clearResults()"
       min="2002-01-02"
       [max]="today"
       [disabled]="loading()"
@@ -21,6 +54,13 @@
       Wyświetl kursy
     </button>
   </div>
+
+  @if (isDateValid()) {
+    <p>
+      Wybrany zakres:
+      {{ getRange().from }} - {{ getRange().to }}
+    </p>
+  }
 
   @if (loading()) {
     <p>Trwa pobieranie danych...</p>
